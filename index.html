@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Proposal 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            font-family: 'Comic Sans MS', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Card Styling */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            width: 300px;
+            transition: 0.4s ease;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        h2 {
+            color: #ff4d6d;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background: #aaa;
+            color: white;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ff4d6d;
+            display: none;
+        }
+
+        /* Flower animation */
+        .flower {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="card">
+        <h2>💖 Kya mujhse pyaar karogi? 💖</h2>
+
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😢</button>
+
+        <div id="message">💖 Thank you Eshu meri moti 💕</div>
+    </div>
+
+    <script>
+        const card = document.getElementById("card");
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const message = document.getElementById("message");
+
+        /* Function to move whole card */
+        function moveCard() {
+            const maxX = window.innerWidth - card.offsetWidth;
+            const maxY = window.innerHeight - card.offsetHeight;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            card.style.left = randomX + "px";
+            card.style.top = randomY + "px";
+            card.style.transform = "translate(0,0)";
+        }
+
+        noBtn.addEventListener("mouseover", moveCard);
+        noBtn.addEventListener("click", moveCard);
+        noBtn.addEventListener("touchstart", moveCard);
+
+        /* Yes button effect */
+        yesBtn.addEventListener("click", function () {
+            message.style.display = "block";
+            createFlowers();
+        });
+
+        /* Flower animation function */
+        function createFlowers() {
+            for (let i = 0; i < 25; i++) {
+                let flower = document.createElement("div");
+                flower.classList.add("flower");
+                flower.innerHTML = "🌸";
+                flower.style.left = Math.random() * 100 + "vw";
+                flower.style.animationDuration = (3 + Math.random() * 3) + "s";
+                document.body.appendChild(flower);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
